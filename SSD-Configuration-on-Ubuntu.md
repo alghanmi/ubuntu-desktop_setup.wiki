@@ -4,7 +4,7 @@ Please refer to the references section for a more detailed explanation of why su
 
 For the article, we will assume your SSD device is `$SSD_DRIVE`. If you with to copy and paste the code, just write the following line in your terminal:
 ```
-export SSD_DRIVE=/dev/sdc1
+export SSD_DRIVE=/dev/sda1
 ```
 where /dec/sdc1 is your SSD partition. You can of course repeat this for all the SSDs in your system.
 
@@ -13,7 +13,7 @@ The ext4 file system takes complete advantage of SSDs, just make sure you turn o
 
 ### Step 1: Disable Journaling on ext4
 ```
-sudo tune2fs -O ^has\_journal $SSD_DRIVE
+sudo tune2fs -O ^has_journal $SSD_DRIVE
 sudo tune2fs -o discard $SSD_DRIVE
 ```
 
@@ -24,15 +24,23 @@ sudo cp /etc/fstab /etc/fstab.default
 sudo blkid $SSD_DRIVE
 ```
 
-To enable TRIM, we need to edit the fstab to include the `discard` option and disable access time tracking by using the `noatime` option (which implies in itself `nodiratime`). Your SSD fstab configuration should look like:
+To enable TRIM, we need to edit the fstab to include the `discard` option and disable access time tracking by using the `noatime` option (which implies in itself `nodiratime`). Your SSD fstab configuration should look like the following line, but with a different UUID:
 ```
-UUID=a6ed37e6-ee89-4621-bd35-a5e9466275ac /               ext4    noatime,discard,errors=remount-ro 0       1
+UUID=a6ed37e6-ee89-4621-bd35-a5e9466275ac  /     ext4    noatime,discard,errors=remount-ro 0       1
 ```
 
+### Scheduler
+To maximize performance, you should change the I/O queue scheduler from the kernel's CFQ (Completely Fair Queuing) to to deadline (preferred) or NOOP. Lets say your `$SSD_DRIVE` is /dev/sd**a**1/ note the letter in the device id. To update the scheduler, you should add the following line to `/etc/rc.local` above the `exit 0` line.
+
 ### Step 3: The Temp Directory and Logs
-TBD
+To reduce writing to the SSD, we will be using RAM-Disk `tmpfs` to store the system cache and temp directory. You can use the same for logs `/var/log`, however, I like to keep my logs between reboots so I will use the regular disk for that. Add the following lines to the `/etc/fstab`.
+```
+tmpfs   /tmp       tmpfs   defaults,noatime,mode=1777   0  0
+tmpfs   /var/spool tmpfs   defaults,noatime,mode=1777   0  0
+tmpfs   /var/tmp   tmpfs   defaults,noatime,mode=1777   0  0
+```
 
 ### Resources
 + [Ubuntu Forums -  [xubuntu] got new ssd, what do I need to set](http://ubuntuforums.org/showpost.php?p=12054487&postcount=2)
-+ [How-To Geek - How to Tweak Your SSD in Ubuntu for Better Performance](http://www.howtogeek.com/62761/how-to-tweak-your-ssd-in-ubuntu-for-better-performance/)
++ [How-To Geek - How to Tweak Your SSD in Ubuntu for Better Performance](http://www.howtogeek.com/62761/how-to-tweak-your-ssd-in-ubuntu-for-better-performance/) 
 + [APC - How to maximise SSD performance with Linux](http://apcmag.com/how-to-maximise-ssd-performance-with-linux.htm)
