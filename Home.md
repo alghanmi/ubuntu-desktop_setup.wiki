@@ -1,3 +1,3 @@
 ## Wiki Topics:
 
-+ [SSH Configuration on Linux](SSD-Configuration-on-Linux)
++ [SSH Configuration on Linux](wiki/SSD-Configuration-on-Linux)
