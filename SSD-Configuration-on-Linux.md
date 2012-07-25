@@ -21,7 +21,7 @@ sudo tune2fs -o discard $SSD_DRIVE
 
 ### Step 2: Enable TRIM and Disable Excessive File Metadata
 Before editing your [`/etc/fstab`](http://www.howtogeek.com/howto/38125/htg-explains-what-is-the-linux-fstab-and-how-does-it-work/) file, you need to know the UUID of your `$SSD_DRIVE`. Also, we would want to backup the fstab file just in case.
-```
+```bash
 sudo cp /etc/fstab /etc/fstab.$(date +%Y-%m-%d)   #Backup fstab
 sudo blkid $SSD_DRIVE                             #Find UUID
 ```
