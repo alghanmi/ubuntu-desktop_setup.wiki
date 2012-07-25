@@ -3,7 +3,7 @@ Solid State Drives (SSDs) are becoming more affordable and are now a standard pa
 Please refer to the references section for a more detailed explanation of why such tweaking is needed and how it effects your system and SSD.
 
 For the article, we will assume your SSD partition is `$SSD_DRIVE`. If you with to copy and paste the code, just write the following line in your terminal:
-```
+```bash
 export SSD_DRIVE=/dev/sda1
 ```
 where `/dec/sda1` is your SSD partition.
@@ -14,7 +14,7 @@ The ext4 file system takes complete advantage of SSDs, just make sure you turn o
 Also, you may want to have your swap partition on a regular spinning disk not your SSD.
 
 ### Step 1: Disable Journaling on ext4
-```
+```bash
 sudo tune2fs -O ^has_journal $SSD_DRIVE
 sudo tune2fs -o discard $SSD_DRIVE
 ```
@@ -27,13 +27,13 @@ sudo blkid $SSD_DRIVE                             #Find UUID
 ```
 
 To enable TRIM, we need to edit the fstab to include the `discard` option and disable access time tracking by using the `noatime` option (which also implies `nodiratime`). Your SSD fstab configuration should look like the following line, but with a different UUID:
-```
+```bash
 UUID=a6ed37e6-ee89-4621-bd35-a5e9466275ac  /     ext4    noatime,discard,errors=remount-ro 0       1
 ```
 
 ### Step 3: The Temp Directory and Logs
 To reduce writing to the SSD, we will be using `tmpfs` (i.e. RAM-disk) to store the system cache and temp directory. You can use the same for logs `/var/log`, however, I like to keep my logs between reboots so I will use the regular disk for that. Add the following lines to the `/etc/fstab`.
-```
+```bash
 tmpfs   /tmp       tmpfs   defaults,noatime,mode=1777   0  0
 tmpfs   /var/spool tmpfs   defaults,noatime,mode=1777   0  0
 tmpfs   /var/tmp   tmpfs   defaults,noatime,mode=1777   0  0
@@ -41,7 +41,7 @@ tmpfs   /var/tmp   tmpfs   defaults,noatime,mode=1777   0  0
 
 ### Step 4: Scheduler
 To maximize performance, you should change the I/O queue scheduler from the kernel's CFQ (Completely Fair Queuing) to deadline _(preferred)_ or NOOP. Lets say your `$SSD_DRIVE` is /dev/sd**X**1/ (where _X_ is the letter of your device). To update the scheduler, you should add the following line to `/etc/rc.local` above the `exit 0` line (after replacing _X_ with your device letter):
-```
+```bash
 echo deadline > /sys/block/sdX/queue/scheduler
 ```
 
