@@ -22,8 +22,8 @@ sudo tune2fs -o discard $SSD_DRIVE
 ### Step 2: Enable TRIM and Disable Excessive File Metadata
 Before editing your [`/etc/fstab`](http://www.howtogeek.com/howto/38125/htg-explains-what-is-the-linux-fstab-and-how-does-it-work/) file, you need to know the UUID of your `$SSD_DRIVE`. Also, we would want to backup the fstab file just in case.
 ```
-sudo cp /etc/fstab /etc/fstab.default   #Backup fstab
-sudo blkid $SSD_DRIVE                   #Find UUID
+sudo cp /etc/fstab /etc/fstab.$(date +%Y-%m-%d)   #Backup fstab
+sudo blkid $SSD_DRIVE                             #Find UUID
 ```
 
 To enable TRIM, we need to edit the fstab to include the `discard` option and disable access time tracking by using the `noatime` option (which also implies `nodiratime`). Your SSD fstab configuration should look like the following line, but with a different UUID:
