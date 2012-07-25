@@ -2,14 +2,16 @@ Solid State Drives (SSDs) are becoming more affordable and are now a standard pa
 
 Please refer to the references section for a more detailed explanation of why such tweaking is needed and how it effects your system and SSD.
 
-For the article, we will assume your SSD device is `$SSD_DRIVE`. If you with to copy and paste the code, just write the following line in your terminal:
+For the article, we will assume your SSD partition is `$SSD_DRIVE`. If you with to copy and paste the code, just write the following line in your terminal:
 ```
 export SSD_DRIVE=/dev/sda1
 ```
-where `/dec/sda1` is your SSD partition. You can of course repeat this for all the SSDs in your system.
+where `/dec/sda1` is your SSD partition.
 
 ### Step 0: SSD File System & Format
-The ext4 file system takes complete advantage of SSDs, just make sure you turn off journaling. If you use recent versions of a disk utility such as _GParted_, you don't need to worry about sector alignment (first partition starts at sector 2048 and all partitions starts are divisible by 8). You also want to make sure that you down have a swap partition on your SSD.
+The ext4 file system takes complete advantage of SSDs, just make sure you turn off journaling. If you use a recent version of a disk utility such as _GParted_ or a LiveCD from a newly release distro, you don't need to worry about sector alignment (first partition starts at sector 2048 and all partitions starts are divisible by 8).
+
+Also, you may want to have your swap partition on a regular spinning disk not your SSD.
 
 ### Step 1: Disable Journaling on ext4
 ```
@@ -18,10 +20,10 @@ sudo tune2fs -o discard $SSD_DRIVE
 ```
 
 ### Step 2: Enable TRIM and Disable Excessive File Metadata
-Before editing your `[/etc/fstab](http://www.howtogeek.com/howto/38125/htg-explains-what-is-the-linux-fstab-and-how-does-it-work/)` file, you need to know the UUID of your `$SSD_DRIVE`. Also, we would want to backup the fstab file just in case.
+Before editing your [`/etc/fstab`](http://www.howtogeek.com/howto/38125/htg-explains-what-is-the-linux-fstab-and-how-does-it-work/) file, you need to know the UUID of your `$SSD_DRIVE`. Also, we would want to backup the fstab file just in case.
 ```
-sudo cp /etc/fstab /etc/fstab.default
-sudo blkid $SSD_DRIVE
+sudo cp /etc/fstab /etc/fstab.default   #Backup fstab
+sudo blkid $SSD_DRIVE                   #Find UUID
 ```
 
 To enable TRIM, we need to edit the fstab to include the `discard` option and disable access time tracking by using the `noatime` option (which also implies `nodiratime`). Your SSD fstab configuration should look like the following line, but with a different UUID:
@@ -29,18 +31,18 @@ To enable TRIM, we need to edit the fstab to include the `discard` option and di
 UUID=a6ed37e6-ee89-4621-bd35-a5e9466275ac  /     ext4    noatime,discard,errors=remount-ro 0       1
 ```
 
-### Scheduler
-To maximize performance, you should change the I/O queue scheduler from the kernel's CFQ (Completely Fair Queuing) to deadline (preferred) or NOOP. Lets say your `$SSD_DRIVE` is /dev/sd**X**1/ (where _X_ is the letter of your device). To update the scheduler, you should add the following line to `/etc/rc.local` above the `exit 0` line (after replacing _X_ with your device letter):
-```
-echo deadline > /sys/block/sdX/queue/scheduler
-```
-
 ### Step 3: The Temp Directory and Logs
-To reduce writing to the SSD, we will be using RAM-Disk `tmpfs` to store the system cache and temp directory. You can use the same for logs `/var/log`, however, I like to keep my logs between reboots so I will use the regular disk for that. Add the following lines to the `/etc/fstab`.
+To reduce writing to the SSD, we will be using `tmpfs` (i.e. RAM-disk) to store the system cache and temp directory. You can use the same for logs `/var/log`, however, I like to keep my logs between reboots so I will use the regular disk for that. Add the following lines to the `/etc/fstab`.
 ```
 tmpfs   /tmp       tmpfs   defaults,noatime,mode=1777   0  0
 tmpfs   /var/spool tmpfs   defaults,noatime,mode=1777   0  0
 tmpfs   /var/tmp   tmpfs   defaults,noatime,mode=1777   0  0
+```
+
+### Step 4: Scheduler
+To maximize performance, you should change the I/O queue scheduler from the kernel's CFQ (Completely Fair Queuing) to deadline _(preferred)_ or NOOP. Lets say your `$SSD_DRIVE` is /dev/sd**X**1/ (where _X_ is the letter of your device). To update the scheduler, you should add the following line to `/etc/rc.local` above the `exit 0` line (after replacing _X_ with your device letter):
+```
+echo deadline > /sys/block/sdX/queue/scheduler
 ```
 
 ### Resources
