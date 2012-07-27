@@ -16,7 +16,7 @@ The following shell script will unpack and install the Android SDK for you. You 
 sudo tar zxvf ~/Downloads/android-sdk_*.tgz -C /opt/
 #Change ownership to root & fix permissions
 sudo chown -R root:root /opt/android-sdk-linux*/
-sudo chmod 755 /opt/android-sdk-linux/
+sudo find /opt/android-sdk-linux/ -maxdepth 1 -type d -exec chmod 755 {} \;
 
 #Download the development libraries and platform tools
 sudo /opt/android-sdk-linux/tools/android update sdk --no-ui
