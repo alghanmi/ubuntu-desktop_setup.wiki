@@ -31,6 +31,7 @@ Now, you have eclipse installed along with an application launcher icon.
 ## Configure Eclipse
 ### Adding Software Sites
 Configure the URLs eclipse uses to look for updates:
+
 1. Window -> Preference
 1. Install/Update -> Available Software Sites
 1. Add
