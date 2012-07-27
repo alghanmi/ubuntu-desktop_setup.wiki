@@ -37,3 +37,47 @@ Configure the URLs eclipse uses to look for updates:
 1. Add
     + Name: Eclipse Project Update
     + Location: http://download.eclipse.org/eclipse/updates/4.2
+1. Add
+    + Name: Eclipse Juno Builds
+    + Location: http://download.eclipse.org/releases/juno/
+
+### Install Development Packages 
+Here is a list of eclipse projects that are needed to make eclipse a complete solution for all your programming needs. You can install them through:
+1. Help -> Install New Software
+1. Work with -> All Available Sites
+
++ Collaboration
+    - Dynamic Lagnuages Toolkit
+    - Eclipse EGit
+    - Eclipse EGit Mylyn GitHub Feature
+    - EGit Import Support
+    - EGit Mylyn
+    - m2e - Maven Integration for Eclipse
+    - Mylyn Context Connector: C/C++ Development
+    - Mylyn Context Connector: Eclipse IDE Development
+    - Mylyn Context Connector: Java Development
+    - Mylyn Versions Connector: Git
+    - Mylyn WikiText
++ General Purpose Tools
+    - Dynamic Languages Toolkit - Core Frameworks
+    - Dynamic Languages Toolkit - Remote Development Support
+    - m2e Maven Integration for Eclipse
++ Programming Languages
+    - C/C++ Call Graph Visualization
+    - C/C++ Development Tools
+    - C/C++ Library API Documentation Hover Help
+    - Eclipse Java Development Tools
+    - JavaScript Development Tools
+    - PHP Developement Tools (PDT) SDK Feature
++ Web, XML, Java EE and OSGi Enterprise Development
+    - Eclipse Java EE Developer Tools
+    - Eclipse Java Web Developer Tools
+    - Eclipse XML Editors and Tools
+    - Eclipse XSL Developer Tools
+    - JavaScript Development Tools
+    - JavaServer Faces Tools (JSF) Project
+    - JAX-WS DOM Tools
+    - JAX-WS Tools
+    - Rich Ajax Platform (RAP) Tools
+    - Web Page Editor
+    - WST Server Adapters
