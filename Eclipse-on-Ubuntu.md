@@ -11,9 +11,14 @@ Now, download your desired version of eclipse to your `Downloads` directory. Per
 ### Step 1: Setup
 The following shell script will unpack and install eclipse for you:
 ```bash
+#Extract files
 sudo tar zxvf ~/Downloads/eclipse-*.tar.gz -C /opt/
+# Change ownership to root
 sudo chown -R root:root /opt/eclipse/
+# Add a symlink for the executable to /usr/bin
 sudo ln -s /opt/eclipse/eclipse /usr/bin/
+
+# Create menu entry
 echo "[Desktop Entry]" | sudo tee /usr/share/applications/eclipse.desktop
 echo "Name=Eclipse IDE" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Comment=Integrated Development Environment" | sudo tee -a /usr/share/applications/eclipse.desktop
