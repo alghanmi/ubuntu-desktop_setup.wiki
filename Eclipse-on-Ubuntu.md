@@ -29,6 +29,8 @@ echo "Categories=Development;IDE;Java;" | sudo tee -a /usr/share/applications/ec
 echo "Terminal=false" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Type=Application" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "StartupNotify=true" | sudo tee -a /usr/share/applications/eclipse.desktop
+
+#Delete the eclipse tarball
 rm ~/Downloads/eclipse-*.tar.gz
 ```
 Now, you have eclipse installed along with an application launcher icon.
