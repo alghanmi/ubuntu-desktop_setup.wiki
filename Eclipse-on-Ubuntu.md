@@ -82,3 +82,14 @@ Here is a list of eclipse projects that are needed to make eclipse a complete so
     - Rich Ajax Platform (RAP) Tools
     - Web Page Editor
     - WST Server Adapters
+
+## Unity Tweaks
+Eclipse is black listed in [Unity's App Menu](http://www.excession.org.uk/blog/eclipse-and-ubuntu-unity.html). Therefore, you will notice that is does not use the global menu. You can de-list Eclipse from the black list by simply renaming _E_clipse to _Z_clipse:
+```bash
+# Backup library
+sudo cp /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so.$(date +%Y-%m-%d)
+# Rename Eclipse
+sudo sed -i 's/Eclipse/Zclipse/g' /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so
+# Reload
+sudo ldconfig
+```
