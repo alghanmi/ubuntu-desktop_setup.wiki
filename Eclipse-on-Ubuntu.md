@@ -43,6 +43,7 @@ Configure the URLs eclipse uses to look for updates:
 
 ### Install Development Packages 
 Here is a list of eclipse projects that are needed to make eclipse a complete solution for all your programming needs. You can install them through:
+
 1. Help -> Install New Software
 1. Work with -> All Available Sites
 
