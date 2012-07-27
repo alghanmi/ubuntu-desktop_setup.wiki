@@ -13,12 +13,12 @@ The following shell script will unpack and install eclipse for you:
 ```bash
 #Extract files
 sudo tar zxvf ~/Downloads/eclipse-*.tar.gz -C /opt/
-# Change ownership to root
+#Change ownership to root
 sudo chown -R root:root /opt/eclipse/
-# Add a symlink for the executable to /usr/bin
+#Add a symlink for the executable to /usr/bin
 sudo ln -s /opt/eclipse/eclipse /usr/bin/
 
-# Create menu entry
+#Create menu entry
 echo "[Desktop Entry]" | sudo tee /usr/share/applications/eclipse.desktop
 echo "Name=Eclipse IDE" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Comment=Integrated Development Environment" | sudo tee -a /usr/share/applications/eclipse.desktop
@@ -91,10 +91,10 @@ Here is a list of eclipse projects that are needed to make eclipse a complete so
 ## Unity Tweaks
 Eclipse is black listed in [Unity's App Menu](http://www.excession.org.uk/blog/eclipse-and-ubuntu-unity.html). Therefore, you will notice that is does not use the global menu. You can de-list Eclipse from the black list by simply renaming Eclipse to Zclipse:
 ```bash
-# Backup library
+#Backup library
 sudo cp /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so.$(date +%Y-%m-%d)
-# Rename Eclipse
+#Rename Eclipse
 sudo sed -i 's/Eclipse/Zclipse/g' /usr/lib/gtk-2.0/2.10.0/menuproxies/libappmenu.so
-# Reload
+#Reload
 sudo ldconfig
 ```
