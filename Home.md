@@ -1,4 +1,5 @@
 ### Wiki Topics:
 
-+ [Eclipse on Ubuntu](wiki/Eclipse-on-Ubuntu)
++ [Eclipse Install Guide](wiki/Eclipse-Install-Guide)
++ [Skype Install Guide](wiki/Skype-Install-Guide)
 + [SSD Configuration on Linux](wiki/SSD-Configuration-on-Linux)
