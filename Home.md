@@ -1,6 +1,7 @@
-### Wiki Topics:
+### Install Guides
++ [Eclipse](wiki/Eclipse-Install-Guide)
++ [Skype](wiki/Skype-Install-Guide)
++ [Android SDK](wiki/Android-SDK-Install-Guide)
 
-+ [Eclipse Install Guide](wiki/Eclipse-Install-Guide)
-+ [Skype Install Guide](wiki/Skype-Install-Guide)
-+ [Android SDK Install Guide](wiki/Android-SDK-Install-Guide)
+### System Configuration
 + [SSD Configuration on Linux](wiki/SSD-Configuration-on-Linux)
