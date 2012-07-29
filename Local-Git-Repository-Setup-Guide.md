@@ -1,6 +1,6 @@
 ```bash
 ## Setup Git User Account
-adduser git
+adduser -s $(which git-shell) git
 usermod -a -G www-data git
 usermod -a -G developers git
 mkdir -p /home/git/.ssh
