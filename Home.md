@@ -3,6 +3,7 @@
 + [Skype](wiki/Skype-Install-Guide)
 + [TrueCrypt](wiki/TrueCrypt-Install-Guide)
 + [Android SDK](wiki/Android-SDK-Install-Guide)
++ [Hulu Desktop](wiki/Hulu-Desktop-Install-Guide)
 
 ### System Configuration
 + [SSD Configuration on Linux](wiki/SSD-Configuration-on-Linux)
