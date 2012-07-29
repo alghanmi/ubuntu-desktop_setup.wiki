@@ -16,9 +16,22 @@ rm ~/Downloads/skype-ubuntu_*.deb
 ```
 
 ### System Notifications
-As of the time of writing this document, Skype is designed to use the GNOME notification system witch does not work out of the box with Unity. The most obvious solution is to [add Skype to the system tray white list](https://gist.github.com/3192398), however, I found [Skype Wrapper](http://www.omgubuntu.co.uk/2011/11/skype-wrapper-0-4-adds-unity-features-menu-avatars-and-extra-settings/) following to be a much more elegant and nice approach. Here is how to set it up:
+As of the time of writing this document, Skype is designed to use the GNOME notification system witch does not work out of the box with Unity. The most obvious solution is to [add Skype to the system tray white list](https://gist.github.com/3192398), however, I found [Skype](http://www.omgubuntu.co.uk/2011/11/skype-wrapper-0-4-adds-unity-features-menu-avatars-and-extra-settings/) [Wrapper](http://www.omgubuntu.co.uk/2012/05/skype-wrapper-adds-call-actions-notification-fixes-ubuntu-12-04-support) following to be a much more elegant and nice approach. Here is how to set it up:
+
+#### Install Skype-Wrapper
 ```bash
 sudo add-apt-repository ppa:skype-wrapper/ppa
 sudo apt-get update
 sudo apt-get install skype-wrapper
 ```
+
+#### Fix the Launcher
+To use Skype-Wrapper, you will need to launch Skype using the wrapper instead of the Skype executable. The following commands will hide the Skype desktop/launch icon and show an identical one that uses the wrapper:
+```bash
+#Remove NoDisplay option from desktop launcher for the Skype-Wrapper
+sudo sed -i '/^NoDisplay/d' /usr/share/applications/skype-wrapper.desktop
+#Add a NoDispay option to the actual Skype launcher
+echo "NoDisplay=true" | sudo tee -a /usr/share/applications/skype.desktop
+```
+
+Finally, the first time you launch Skype through Skype-Wrapper you will be asked to give the application permission to use Skype. Once you do, you are all set.
