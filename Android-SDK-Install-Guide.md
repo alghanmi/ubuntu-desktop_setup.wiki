@@ -14,7 +14,6 @@ rm ~/Downloads/android-sdk_*.tgz
 #Launch the Android SDK Manager
 sudo /opt/android-sdk-linux/tools/android &
 ```
-
 1. Now is time to choose the APIs and tools you will need to download. I recommend you check the following top level packages:
 + Tools
 + Android 4.1 (or the latest available API)
