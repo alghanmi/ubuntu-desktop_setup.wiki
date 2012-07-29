@@ -1,6 +1,7 @@
 ### Install Guides
 + [Eclipse](wiki/Eclipse-Install-Guide)
 + [Skype](wiki/Skype-Install-Guide)
++ [TrueCrypt](wiki/TrueCrypt-Install-Guide)
 + [Android SDK](wiki/Android-SDK-Install-Guide)
 
 ### System Configuration
