@@ -14,13 +14,20 @@ The following shell script will unpack and install the Android SDK for you. You 
 ```bash
 #Extract files
 sudo tar zxvf ~/Downloads/android-sdk_*.tgz -C /opt/
-#Change ownership to root & fix permissions
-sudo chown -R root:root /opt/android-sdk-linux*/
-sudo find /opt/android-sdk-linux/ -maxdepth 1 -type d -exec chmod 755 {} \;
-
-#Download the development libraries and platform tools
-sudo /opt/android-sdk-linux/tools/android update sdk --no-ui
-
 #Delete the sdk tarball
 rm ~/Downloads/android-sdk_*.tgz
+
+#Change ownership to root & fix permissions
+sudo chown -R root:developers /opt/android-sdk-linux*/
+
+#Launch the Android SDK Manager
+sudo /opt/android-sdk-linux/tools/android &
 ```
+
+Now is time to choose the APIs and tools you will need to download. I recommend you check the following top level packages:
++ Tools
++ Android 4.1 (or the latest available API)
+
+Click on _Install X Packages_ where x is the number of packages you chose to install, then accept all licenses and install.
+
+The final step now is to fix the permissions issue. Since we set the 
