@@ -13,7 +13,7 @@ tar zxvf ~/Downloads/truecrypt-*.tar.gz -C .
 
 The final step is to white-list TrueCrypt to appear in the indicator area. This is based on a script available via [GitHub Gist 3192398](https://gist.github.com/3192398):
 ```bash
-curl -s https://raw.github.com/gist/3192398/app2unitypanel.sh | sed 's/^EXTRA_APPLICATIONS=.*/EXTRA_APPLICATIONS=\"truecrypt\"/' > truecrypt-unity.sh
+curl -s https://raw.github.com/gist/3192398/app2unitypanel.sh | sed 's/^EXTRA_APPLICATIONS=.*/EXTRA_APPLICATIONS=\\"truecrypt\\"/' > truecrypt-unity.sh
 sh truecrypt-unity.sh
 rm truecrypt-unity.sh
 ```
