@@ -27,6 +27,6 @@ sudo chown -R root:developers /opt/android-sdk-linux
 #Add tools & platform-tools to PATH
 echo '' >> ~/.bashrc
 echo '##Android SDK' >> ~/.bashrc
-echo 'PATH=$PATH:/opt/android-sdk-linux/platform-tools/' >> ~/.bashrc
-echo 'PATH=$PATH:/opt/android-sdk-linux/tools/' >> ~/.bashrc
+echo 'PATH=$PATH:/opt/android-sdk-linux/platform-tools' >> ~/.bashrc
+echo 'PATH=$PATH:/opt/android-sdk-linux/tools' >> ~/.bashrc
 ```
