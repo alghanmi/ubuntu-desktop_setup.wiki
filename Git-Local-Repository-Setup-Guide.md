@@ -31,3 +31,8 @@ cat ~/.ssh/id_rsa.pub | sudo tee -a /home/git/.ssh/authorized_keys
 echo "AllowUsers git" | sudo tee -a /etc/ssh/sshd_config
 sudo service ssh restart
 ```
+1. Create a location to store repositories
+```bash
+sudo mkdir -p /home/repo
+chown -R www-data:developers /home/repo
+```
