@@ -43,12 +43,11 @@ sudo chown -R git:www-data /home/repo
 ```bash
 sudo cp /etc/gitweb.conf /etc/gitweb.conf.$(date +%Y-%m-%d)
 sudo sed -i 's/^\$projectroot.*/\$projectroot = \\"\\/home\\/repo\\";/' /etc/gitweb.conf
-echo "" | tee -a /etc/gitweb.conf
-echo "# User additions" | sudo tee -a /etc/gitweb.conf
-echo "$feature{'blame'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
-echo "$feature{'search'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
-echo "$feature{'highlight'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
-echo "$feature{'grep'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
+echo -e "\n\n# User additions" | sudo tee -a /etc/gitweb.conf
+echo "\\$feature{'blame'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
+echo "\\$feature{'search'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
+echo "\\$feature{'highlight'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
+echo "\\$feature{'grep'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 ```
 
 ### Create a HelloWorld Repository
