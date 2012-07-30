@@ -1,6 +1,6 @@
 The goal of this guide is to show you how to setup a local [git](http://git-scm.com/) repository with a web interface on your local machine. The process involved creating a shared git user account to access the repository. The account is shared in the sense that all repository users will use it to push/pull from the server, but git is setup to give each user credit for their work.
 
-### Essentials
+### Repository Setup & Essentials
 1. First, we create the git user and set the account up for SSH Public Key Authentication and no terminal login. That means, the git account can not login using a password (only via PKA) and has no regular shell access. Instead, it will be using a special git shell with a limited set of commands
 ```bash
 #Create git user account
@@ -38,19 +38,39 @@ sudo mkdir -p /home/repo
 sudo chown -R git:www-data /home/repo
 ```
 
+### GitWeb Setup
+1. Update the gitweb configuration file at `/etc/gitweb.conf`
+```bash
+sudo cp /etc/gitweb.conf /etc/gitweb.conf.$(date +%Y-%m-%d)
+sudo sed -i 's/^\$projectroot.*/\$projectroot = \\"\\/home\\/repo\\";/' /etc/gitweb.conf
+```
+
 ### Create a HelloWorld Repository
 Now that the infrastructure is setup, lets create a HelloWorld repository to test out the configuration.
 
 1. Create a bare repository
 ```bash
+#Create the directory (always end with .git)
 sudo mkdir /home/repo/helloworld.git
 cd /home/repo/helloworld.git
+#Initialize a bare repository
 sudo git --bare init
+
+#Some meta-data
+echo "Hello World Repository. Testing system configuration" | sudo tee /home/repo/helloworld.git/description
+echo "[gitweb]" | sudo tee -a /home/repo/helloworld.git/config
+echo -e "\towner = \\"Rami Al-Ghanmi\\"" | sudo tee -a /home/repo/helloworld.git/config
+
+#Fix ownership of repository
 sudo chown -R git:www-data /home/repo/helloworld.git
 ```
 1. Clone the repository, though empty, and add some code. Ignore the warning about cloning an empty repository.
 ```bash
+git clone git@$(hostname):/home/repo/helloworld.git
+cd helloworld
 wget https://raw.github.com/gist/3205222/HelloWorld.cpp
 git add HelloWorld.cpp
 git commit -m "Initial commit with HelloWorld in C++"
+git push origin master
 ```
+1. Now that we know the repository works, lets check the web interface.
