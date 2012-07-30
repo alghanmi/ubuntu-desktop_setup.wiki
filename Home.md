@@ -1,3 +1,5 @@
+The following guides assume that you have used the [Ubuntu Desktop Setup](https://github.com/alghanmi/ubuntu-desktop_setup) repository to configure your system.
+
 ### Install Guides
 + [Eclipse](wiki/Eclipse-Install-Guide)
 + [Skype](wiki/Skype-Install-Guide)
