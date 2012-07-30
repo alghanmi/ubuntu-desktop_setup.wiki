@@ -1,5 +1,6 @@
 The goal of this guide is to show you how to setup a local [git](http://git-scm.com/) repository with a web interface on your local machine. The process involved creating a shared git user account to access the repository. The account is shared in the sense that all repository users will use it to push/pull from the server, but git is setup to give each user credit for their work.
 
+### Essentials
 1. First, we create the git user and set the account up for SSH Public Key Authentication and no terminal login. That means, the git account can not login using a password (only via PKA) and has no regular shell access. Instead, it will be using a special git shell with a limited set of commands
 ```bash
 #Create git user account
@@ -34,5 +35,22 @@ sudo service ssh restart
 1. Create a location to store repositories
 ```bash
 sudo mkdir -p /home/repo
-chown -R www-data:developers /home/repo
+sudo chown -R git:www-data /home/repo
+```
+
+### Create a HelloWorld Repository
+Now that the infrastructure is setup, lets create a HelloWorld repository to test out the configuration.
+
+1. Create a bare repository
+```bash
+sudo mkdir /home/repo/helloworld.git
+cd /home/repo/helloworld.git
+sudo git --bare init
+sudo chown -R git:www-data /home/repo/helloworld.git
+```
+1. Clone the repository, though empty, and add some code
+```bash
+wget https://raw.github.com/gist/3205222/HelloWorld.cpp
+git add HelloWorld.cpp
+git commit -m "Initial commit with HelloWorld in C++"
 ```
