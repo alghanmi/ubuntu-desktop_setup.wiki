@@ -48,7 +48,7 @@ cd /home/repo/helloworld.git
 sudo git --bare init
 sudo chown -R git:www-data /home/repo/helloworld.git
 ```
-1. Clone the repository, though empty, and add some code
+1. Clone the repository, though empty, and add some code. Ignore the warning about cloning an empty repository.
 ```bash
 wget https://raw.github.com/gist/3205222/HelloWorld.cpp
 git add HelloWorld.cpp
