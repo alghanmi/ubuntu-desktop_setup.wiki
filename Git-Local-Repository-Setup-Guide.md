@@ -1,8 +1,8 @@
 The goal of this guide is to show you how to setup a local [git](http://git-scm.com/) repository with a web interface on your local machine. The process involved creating a shared git user account to access the repository. The account is shared in the sense that all repository users will use it to push/pull from the server, but git is setup to give each user credit for their work.
 
-1. First, we create the git user and set the account up for SSH Public Key Authentication and no terminal login
+1. First, we create the git user and set the account up for SSH Public Key Authentication and no terminal login. That means, the git account can not login using a password (only via PKA) and has no regular shell access. Instead, it will be using a special git shell with a limited set of commands
 ```bash
-#Setup Git User Account
+#Create git user account
 sudo adduser --shell $(which git-shell) --gecos 'git version control' --disabled-password git
 
 #Add git user to the appropriate groups
@@ -14,12 +14,20 @@ sudo mkdir -p /home/git/.ssh
 sudo touch /home/git/.ssh/authorized_keys
 sudo chmod 600 /home/git/.ssh/authorized_keys
 sudo chmod 700 /home/git/.ssh
-sudo chown -R git:git /home/git/.ssh
+
+#Copy the git-shell-commands to get limited shell access
+sudo cp -r /usr/share/doc/git/contrib/git-shell-commands /home/git/
+sudo chmod 750 /home/git/git-shell-commands/*
+
+#Fix permissions
+sudo chown -R git:git /home/git/
+```
+1. Add your SSH key to the authorized key list. You can repeat this step for all users you wish to give access to. If you have yet to generate a key-pair, [follow steps 1-3 in this article](https://help.github.com/articles/generating-ssh-keys#platform-linux)
+```bash
+cat ~/.ssh/id_rsa.pub | sudo tee -a /home/git/.ssh/authorized_keys
 ```
 1. Allow the `git` user to access the system via SSH
 ```bash
 echo "AllowUsers git" | sudo tee -a /etc/ssh/sshd_config
-
-#Restart SSH server for configuration to take affect
 sudo service ssh restart
 ```
