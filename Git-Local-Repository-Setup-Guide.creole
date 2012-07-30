@@ -49,6 +49,15 @@ echo "\\$feature{'search'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 echo "\\$feature{'highlight'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 echo "\\$feature{'grep'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 ```
+2. Edit Lighttpd configuration for localhost to include:
+```
+# GitWeb
+$HTTP["url"] =~ "^/gitweb" {
+	server.document-root = "/usr/share/"
+	server.indexfiles = ("index.cgi")
+	cgi.assign = (".cgi" => "")
+}
+```
 
 ### Create a HelloWorld Repository
 Now that the infrastructure is setup, lets create a HelloWorld repository to test out the configuration.
