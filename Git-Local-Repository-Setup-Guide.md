@@ -98,3 +98,5 @@ git push origin master
 1. Now that we know the repository works, lets check the web interface. The URL should be:
 http://localhost/gitweb
 and you should see the helloworld repository. To check the code-base, follow the _tree_ link.
+
+In conclusion, for any new repository you want to create follow the steps you did in *Create a HelloWorld Repository*. 
