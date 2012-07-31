@@ -49,11 +49,19 @@ echo "\\$feature{'search'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 echo "\\$feature{'highlight'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 echo "\\$feature{'grep'}{'default'} = [1];" | sudo tee -a /etc/gitweb.conf
 ```
+1. Setup GitWeb executable in `/home/git` and use [Kogakure's gitweb-theme](http://kogakure.github.com/gitweb-theme/)
+```bash
+sudo mkdir /home/git/gitweb
+sudo ln -s /usr/share/gitweb/gitweb.cgi /home/git/gitweb/index.cgi
+git clone https://github.com/kogakure/gitweb-theme.git
+sudo mv gitweb-theme /home/git/gitweb/static
+sudo chown -R git:www-data /home/git/gitweb
+```
 1. Edit Lighttpd configuration for localhost to include:
 ```
 # GitWeb
 $HTTP["url"] =~ "^/gitweb" {
-	server.document-root = "/usr/share/"
+	server.document-root = "/home/git/"
 	server.indexfiles = ("index.cgi")
 	cgi.assign = (".cgi" => "")
 }
