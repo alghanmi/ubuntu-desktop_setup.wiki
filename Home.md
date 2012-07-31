@@ -9,3 +9,4 @@ The following guides assume that you have used the [Ubuntu Desktop Setup](https:
 
 ### System Configuration
 + [SSD Configuration on Linux](wiki/SSD-Configuration-on-Linux)
++ [Git Server with Web Interface](wiki/Git-Local-Repository-Setup-Guide)
