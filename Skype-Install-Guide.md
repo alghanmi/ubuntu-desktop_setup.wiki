@@ -35,3 +35,9 @@ echo "NoDisplay=true" | sudo tee -a /usr/share/applications/skype.desktop
 ```
 
 Finally, the first time you launch Skype through Skype-Wrapper you will be asked to give the application permission to use Skype. Once you do, you are all set.
+
+### Add Skype to Messaging Menu
+It only makes sense to have Skype added to the messaging menu. To do that, we add the Skype Wrapper desktop launcher to the list of indicators.
+```
+echo "/usr/share/applications/skype-wrapper.desktop" | sudo tee /usr/share/indicators/messages/applications/skype-wrapper
+```
