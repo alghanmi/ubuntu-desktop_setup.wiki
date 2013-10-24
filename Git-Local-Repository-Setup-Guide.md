@@ -39,6 +39,10 @@ sudo chown -R git:www-data /home/repo
 ```
 
 ### GitWeb Setup
+1. Install [gitweb](https://www.kernel.org/pub/software/scm/git/docs/gitweb.html)
+```bash
+sudo apt-get install gitweb
+```
 1. Update the gitweb configuration file at `/etc/gitweb.conf`
 ```bash
 sudo cp /etc/gitweb.conf /etc/gitweb.conf.$(date +%Y-%m-%d)
