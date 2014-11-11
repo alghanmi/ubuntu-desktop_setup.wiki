@@ -15,15 +15,19 @@ The following shell script will unpack and install eclipse for you:
 sudo tar zxvf ~/Downloads/eclipse-*.tar.gz -C /opt/
 #Change ownership to root
 sudo chown -R root:root /opt/eclipse/
-#Add a symlink for the executable to /usr/bin
-sudo ln -s /opt/eclipse/eclipse /usr/bin/
+
+#Create launch script in /usr/bin
+echo '#!/bin/sh' | sudo tee /usr/bin/eclipse
+echo 'export ECLIPSE_HOME="/opt/eclipse"' | sudo tee -a /usr/bin/eclipse
+echo '$ECLIPSE_HOME/eclipse $*' | sudo tee -a /usr/bin/eclipse
+sudo chmod 755 /usr/bin/eclipse
 
 #Create menu entry
 echo "[Desktop Entry]" | sudo tee /usr/share/applications/eclipse.desktop
 echo "Name=Eclipse IDE" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Comment=Integrated Development Environment" | sudo tee -a /usr/share/applications/eclipse.desktop
-echo "TryExec=/opt/eclipse/eclipse" | sudo tee -a /usr/share/applications/eclipse.desktop
-echo "Exec=/opt/eclipse/eclipse" | sudo tee -a /usr/share/applications/eclipse.desktop
+echo "TryExec=/usr/bin/eclipse" | sudo tee -a /usr/share/applications/eclipse.desktop
+echo "Exec=/usr/bin/eclipse" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Icon=/opt/eclipse/icon.xpm" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Categories=Development;IDE;Java;" | sudo tee -a /usr/share/applications/eclipse.desktop
 echo "Terminal=false" | sudo tee -a /usr/share/applications/eclipse.desktop
